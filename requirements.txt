@@ -1,0 +1,10 @@
+# Sistema (laptop, Python 3.10). El modelo generativo corre en Colab: notebooks/03_demo_informe.ipynb
+PyDriller==2.12
+GitPython==3.2.1
+onnxruntime==1.23.2
+tokenizers==0.23.1
+huggingface_hub==1.19.0
+numpy==1.26.4
+pandas==2.1.4
+requests==2.34.2
+streamlit==1.65.0

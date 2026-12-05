@@ -33,6 +33,15 @@ carpetas nuevas (por ejemplo `dataset/v1_1/`): los de una versión ya publicada 
 tracegit/
 ├── README.md                     este archivo
 ├── LICENSE                       MIT
+├── requirements.txt              dependencias del sistema (laptop)
+├── app.py                        interfaz en Streamlit
+├── src/tracegit/                 sistema mínimo
+│   ├── ingesta.py                lee commits hasta el corte y seudonimiza
+│   ├── rasgos.py                 rasgos temporales y señales por reglas
+│   ├── rag.py                    búsqueda híbrida e5-small + BM25
+│   ├── verificador.py            comprueba las citas
+│   └── cli.py                    preparar, enviar y traer
+├── tests/test_sistema.py         pruebas del sistema
 ├── dataset/                      construcción del dataset
 │   ├── comun.py                  configuración y limpieza compartidas (corte, licencias, filtros, privacidad)
 │   ├── idioma.py                 detección de idioma del mensaje (lingua)
@@ -57,6 +66,7 @@ tracegit/
 │   ├── 01_entrenamiento_qlora.ipynb  entrenamiento del adaptador v1
 │   ├── 02_generacion_evaluacion.ipynb  primera corrida de generación (fallida: el relleno vació 316/375; se conserva)
 │   ├── 02b_generacion_evaluacion_sin_relleno.ipynb  respuestas de base y adaptadores sobre el test, sin relleno
+│   ├── 03_demo_informe.ipynb     descripciones, informe y preguntas de los repositorios de la demo
 │   └── v2/                       adaptador v2: mitigación del sesgo D1 por idioma
 │       ├── README.md             qué cambia frente al v1, por qué y criterios de éxito
 │       ├── 01_entrenamiento_qlora_v2.ipynb  dataset v1.1, idioma explícito, español ×1,5, 1 época
@@ -68,11 +78,11 @@ tracegit/
 │   └── resultados/               resultados medidos (JSON con fecha; tablas .md de la evaluación)
 └── docs/                         especificaciones
     ├── ALGORITMO_MINADO.md       algoritmo de minado (v1)
+    ├── SISTEMA_MINIMO.md         versión mínima del sistema, uso y límites
     └── DEPURACION_V1_1.md        depuración de la v1.1
 ```
 
-`data/` (los `.jsonl`) no se versiona en git: está en Hugging Face Hub. Pendientes: `src/tracegit/` (ingesta,
-seudonimización, RAG, síntesis y validador).
+`data/` (los `.jsonl`) no se versiona en git: está en Hugging Face Hub.
 
 ## Dataset
 
@@ -89,8 +99,8 @@ divididos por dueño en train 3080 · validation 459 · test 386.
 
 ## Ejecución
 
-En construcción. Las instrucciones reproducibles (versiones fijadas en `requirements.txt`) se
-agregan con el código.
+Versión mínima: ver [`docs/SISTEMA_MINIMO.md`](docs/SISTEMA_MINIMO.md) (comandos y límites). Versiones fijadas en
+`requirements.txt`.
 
 ## Licencia
 
