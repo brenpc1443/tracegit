@@ -1,0 +1,70 @@
+{
+  "modelo_base": "google/gemma-4-E2B-it@4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "dataset": "brenpc/tracegit-commits@42eed230d333d04b7ad196032a6fe1d88524e323:v1.1",
+  "mitigacion_d1": {
+    "instruccion_idioma": {
+      "es": "Escribe el mensaje de commit en español.",
+      "en": "Escribe el mensaje de commit en inglés."
+    },
+    "factor_es": 1.5,
+    "distribucion_train": {
+      "natural": {
+        "en": 1028,
+        "es": 1875
+      },
+      "sobremuestreado": {
+        "es": 2813,
+        "en": 1028
+      }
+    }
+  },
+  "ejemplos_train": 3841,
+  "ejemplos_val_usados": 120,
+  "epocas": 1,
+  "pasos": 241,
+  "lote_efectivo": 16,
+  "lr": 0.0002,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "modulos": 205
+  },
+  "eval_loss_por_paso": [
+    [
+      50,
+      3.1229
+    ],
+    [
+      100,
+      3.1026
+    ],
+    [
+      150,
+      3.129
+    ],
+    [
+      200,
+      3.0563
+    ],
+    [
+      241,
+      3.0372
+    ]
+  ],
+  "mejor_eval_loss": 3.0372445583343506,
+  "mejor_checkpoint": "/content/adaptador_v2/checkpoint-241",
+  "horas_ultima_sesion": 1.69,
+  "pico_vram_gb": 10.87,
+  "entorno": {
+    "gpu": "Tesla T4",
+    "vram_total_gb": 14.56,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.23.0",
+    "peft": "0.21.3",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0"
+  },
+  "fecha": "2026-12-05 19:21 UTC"
+}
