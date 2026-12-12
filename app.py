@@ -8,10 +8,13 @@ from pathlib import Path
 import pandas as pd
 import requests
 import streamlit as st
+from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from tracegit import SALIDAS, rag  # noqa: E402
 from tracegit.verificador import verificar_informe  # noqa: E402
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 ETIQUETAS = {"respaldada": ":green[cita verificada]", "sin_cita": ":red[sin cita]",
              "commit_inexistente": ":red[cita un commit que no existe]",

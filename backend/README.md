@@ -7,16 +7,13 @@ La API carga Gemma 4 E2B-it y el adaptador v2 actual en una GPU T4. El frontend 
 1. Abre [`notebooks/backend_api_colab.ipynb`](../notebooks/backend_api_colab.ipynb) en Colab T4. La rama indicada en su configuración debe incluir el backend. Ejecuta las celdas y proporciona un token de Hugging Face con permiso de lectura para el modelo base y el adaptador privado.
 2. Genera un token de API aleatorio localmente, por ejemplo con `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Pégalo en el prompt oculto del notebook. El token no se guarda en el código.
 3. Copia la URL temporal `trycloudflare.com` que imprime el notebook.
-4. En la laptop, instala las dependencias de `requirements.txt` y ejecuta:
+4. En la laptop, instala las dependencias de `requirements.txt`, copia `.env.example` a `.env` y completa `TRACEGIT_API_URL` y `TRACEGIT_API_TOKEN` con los valores del runtime. La aplicación carga ese archivo al iniciar. Después ejecuta:
 
    ```powershell
-   $env:PYTHONPATH = "src"
-   $env:TRACEGIT_API_URL = "https://<url-temporal>"
-   $env:TRACEGIT_API_TOKEN = "<el-mismo-token>"
    streamlit run app.py
    ```
 
-5. En la barra lateral de Streamlit también puedes pegar la URL y el token; el token aparece como campo oculto. Usa **Comprobar conexión** para confirmar que `/health` informa que el modelo está listo antes de iniciar el análisis.
+5. También puedes pegar la URL y el token directamente en la barra lateral de Streamlit; el token aparece como campo oculto. Usa **Comprobar conexión** para confirmar que `/health` informa que el modelo está listo antes de iniciar el análisis.
 
 ## API
 
