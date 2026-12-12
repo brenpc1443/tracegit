@@ -21,6 +21,7 @@ Proyecto integrador · ISIA-119 Modelos Generativos de IA · Grupo 3 · 2026-II
 | Especialización | QLoRA (nivel 2 de las bases v3) + RAG |
 | Adaptador v1 (privado por ahora) | `brenpc/tracegit-gemma4-e2b-lora-v1 @ 9157fe0c5e22b8ce6a02723d2f6e1c9c23694636` — `notebooks/01_entrenamiento_qlora.ipynb`, registro en `eval/resultados/` |
 | Adaptador v2 (el de la demo) | `brenpc/tracegit-gemma4-e2b-lora-v2 @ 3cb97ea4a1c70e588c4891eddba3bf92db0f9ef4` — `notebooks/v2/`: mitigación del sesgo por idioma (ver `notebooks/v2/README.md`) |
+| Backend de inferencia | FastAPI en Colab T4, con Gemma 4 + adaptador v2; ver `backend/README.md` |
 | Experimento v3 (4 épocas) | Entrenamiento independiente en Colab T4; `notebooks/v3/`, resultados de generación v2 sin cambios |
 | Suplente | `Qwen/Qwen3-4B @ 1cfa9a7208912126459214e8b04321603b3df60c` |
 | Embeddings | `intfloat/multilingual-e5-small` (local) |
@@ -36,11 +37,17 @@ tracegit/
 ├── LICENSE                       MIT
 ├── requirements.txt              dependencias del sistema (laptop)
 ├── app.py                        interfaz en Streamlit
+├── backend/                      dependencias e instrucciones de la API Colab
+│   ├── README.md
+│   └── requirements-colab.txt
 ├── src/tracegit/                 sistema mínimo
 │   ├── ingesta.py                lee commits hasta el corte y seudonimiza
 │   ├── rasgos.py                 rasgos temporales y señales por reglas
 │   ├── rag.py                    búsqueda híbrida e5-small + BM25
 │   ├── verificador.py            comprueba las citas
+│   ├── analisis.py               mapa, síntesis del informe y verificación
+│   ├── modelo.py                 carga Gemma 4 + adaptador v2 en GPU
+│   ├── api.py                    API autenticada para trabajos de análisis
 │   └── cli.py                    preparar, enviar y traer
 ├── tests/test_sistema.py         pruebas del sistema
 ├── dataset/                      construcción del dataset
@@ -68,6 +75,7 @@ tracegit/
 │   ├── 02_generacion_evaluacion.ipynb  primera corrida de generación (fallida: el relleno vació 316/375; se conserva)
 │   ├── 02b_generacion_evaluacion_sin_relleno.ipynb  respuestas de base y adaptadores sobre el test, sin relleno
 │   ├── 03_demo_informe.ipynb     descripciones, informe y preguntas de los repositorios de la demo
+│   ├── backend_api_colab.ipynb   inicia API GPU autenticada y túnel HTTPS temporal
 │   ├── v2/                       adaptador v2: mitigación del sesgo D1 por idioma
 │       ├── README.md             qué cambia frente al v1, por qué y criterios de éxito
 │       ├── 01_entrenamiento_qlora_v2.ipynb  dataset v1.1, idioma explícito, español ×1,5, 1 época

@@ -48,3 +48,10 @@ python tests/test_sistema.py
 ```
 
 A Hugging Face solo se suben repositorios públicos o de práctica.
+
+## Backend API y frontend
+
+La aplicación Streamlit conserva la vista de informes locales y permite iniciar un análisis nuevo por URL de GitHub y SHA de corte. El backend FastAPI carga Gemma 4 + el adaptador v2 en Colab T4; el análisis completo y sus límites están documentados en [`backend/README.md`](../backend/README.md). El notebook de conexión es [`notebooks/backend_api_colab.ipynb`](../notebooks/backend_api_colab.ipynb).
+
+La API acepta únicamente repositorios públicos de GitHub, requiere un Bearer token temporal y procesa un análisis a la vez. El túnel es efímero; no constituye un servicio de producción.
+La interfaz permite descargar el informe y sus citas verificadas en formato JSON antes de que termine la sesión temporal de Colab.

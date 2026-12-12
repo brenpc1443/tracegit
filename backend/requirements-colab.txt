@@ -1,0 +1,13 @@
+# Runtime Colab para la API; no incluye pandas, incompatible con el Python 3.13 de Colab.
+PyDriller==2.12
+GitPython==3.2.1
+onnxruntime==1.23.2
+tokenizers==0.23.1
+huggingface_hub==1.19.0
+requests==2.34.2
+fastapi==0.116.1
+uvicorn==0.35.0
+transformers==5.23.0
+peft==0.21.3
+bitsandbytes==0.50.2
+accelerate==1.16.0

@@ -8,3 +8,5 @@ numpy==1.26.4
 pandas==2.1.4
 requests==2.34.2
 streamlit==1.65.0
+fastapi==0.116.1
+uvicorn==0.35.0
